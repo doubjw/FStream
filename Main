@@ -1,0 +1,216 @@
+#include <iostream>
+#include <fstream>
+#include <windows.h>
+#include <string>
+
+bool Empty()
+{
+	std::ifstream file("Text.txt", std::ios::binary | std::ios::ate);
+	if (!file.is_open() || file.tellg() == 0)
+	{
+		return true;
+	}
+	else
+	{
+		return false;
+	}
+}
+
+int main()
+{
+	SetConsoleCP(1251);
+	SetConsoleOutputCP(1251);
+	
+	/*std::ofstream file;
+	file.open("NewFile.txt", std::ios::app);
+
+	 std::ios::trunc - очистить блокнот
+
+	if (!file.is_open())
+	{
+		std::cout << "Open error!\n";
+	}
+	else
+	{
+		file << "Hello!\n";
+	}
+
+	file.close();*/
+	/*std::ifstream file;
+	file.open("Login&Password.txt");
+
+	char gym;
+	std::string text;
+
+	if (!file.is_open())
+	{
+		std::cout << "Error!\n";
+	}
+	else
+	{
+		while (!file.eof())
+		{
+			if (gym == '\t')
+			{
+				continue;
+			}
+			std::cout << gym;
+
+			std::getline(file, text);
+			std::cout << text << "\n";
+		}
+	}
+
+	file.close();*/
+
+	int choice = 0;
+
+	while (true)
+	{
+		std::cout << "\nМеню:\n";
+		std::cout << "1. Создание учётных записей.\n";
+		std::cout << "2. Вход в учётную запись.\n";
+		std::cout << "3. Показ списка пользователей.\n";
+		std::cout << "4. Очистка списка пользователей.\n";
+		std::cout << "5. Выход.\n";
+
+		std::cout << "Ввод: ";
+		std::cin >> choice;
+
+		if (choice == 1)
+		{
+			std::string login, password;
+
+			std::cout << "Введите логин:\n";
+			std::cin >> login;
+
+			std::cout << "Введите пароль:\n";
+			std::cin >> password;
+
+			std::ofstream file;
+			file.open("Accounts.txt", std::ios::app);
+
+			if (!file.is_open())
+			{
+				std::cout << "Ошибка!\n";
+			}
+			else
+			{
+				file << login << " " << password << "\n";
+				std::cout << "Пользователь зарегестрирован!\n";
+			}
+
+			file.close();
+		}
+		else if (choice == 2)
+		{
+			if (Empty())
+			{
+				std::cout << "Ошибка!! Нет учётных записей! Сначала зарегестрируйтесь.\n";
+				continue;
+			}
+
+			std::string log, pass;
+
+			std::cout << "Введите логин:\n";
+			std::cin >> log;
+
+			std::cout << "Введите пароль:\n";
+			std::cin >> pass;
+
+			std::ifstream file;
+			file.open("Accounts.txt");
+
+			bool search = false;
+
+			if (!file.is_open())
+			{
+				std::cout << "Ошибка!\n";
+			}
+			else
+			{
+				std::string savedLog, savedPass;
+
+				while (!file.eof())
+				{
+					file >> savedLog >> savedPass;
+
+					if (savedLog == log && savedPass == pass)
+					{
+						search = true;
+						break;
+					}
+				}
+				
+			}
+
+			file.close();
+
+			if (search == true)
+			{
+				std::cout << "Вы вошли в учётную запись!\n";
+			}
+			else
+			{
+				std::cout << "Ошибка!! Неверный логин или пароль!\n";
+			}
+		}
+
+		else if (choice == 3)
+		{
+			std::ifstream file;
+			file.open("Accounts.txt");
+
+			std::string text;
+
+			if (!file.is_open())
+			{
+				std::cout << "Ошибка!\n";
+			}
+			else
+			{
+				std::cout << "Список пользователей:\n";
+
+				while (!file.eof())
+				{
+					std::getline(file, text);
+
+					if (text != " ")
+					{
+						std::cout << text << "\n";
+					}
+				}
+			}
+			file.close();
+		}
+
+		else if (choice == 4)
+		{
+			std::ofstream file;
+
+			file.open("Accounts.txt", std::ios::trunc);
+
+			if (!file.is_open())
+			{
+				std::cout << "Ошибка!\n";
+			}
+			else
+			{
+				std::cout << "Список пользователей очищен!\n";
+			}
+			file.close();
+		}
+
+		else if (choice == 5)
+		{
+			std::cout << "До свидания! Вы вышли из программы...\n";
+			break;
+		}
+		else
+		{
+			std::cout << "Ошибка!!\n";
+		}
+	}
+	 
+	return 0;
+}
